@@ -4,6 +4,25 @@ require __DIR__ . "/auth.php";
 require __DIR__ . "/koneksi.php";
 require __DIR__ . "/fungsi.php";
 
+// MODUL 9: Mengatur tema terang dan gelap menggunakan cookie
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["pilih_tema"])) {
+    $temaBaru = $_POST["pilih_tema"];
+
+    if (in_array($temaBaru, ["terang", "gelap"], true)) {
+        setcookie("tema", $temaBaru, time() + (30 * 24 * 60 * 60), "/");
+    }
+
+    header("Location: index.php");
+    exit;
+}
+
+// Membaca tema dari cookie
+$tema = $_COOKIE["tema"] ?? "terang";
+
+if (!in_array($tema, ["terang", "gelap"], true)) {
+    $tema = "terang";
+}
+
 $judulHalaman = "Katalog Buku";
 $kategoriTerpilih = (int) ($_GET["kategori"] ?? 0);
 $kunci = trim($_GET["cari"] ?? "");
@@ -65,7 +84,7 @@ require __DIR__ . "/partials/header.php";
         </p>
     <?php endif; ?>
 
-    <!-- TAMBAHAN MODUL 8: Pesan status -->
+    <!-- Pesan status Modul 8 -->
     <?php if ($pesanStatus !== ""): ?>
         <p class="<?= htmlspecialchars($kelasPesan) ?>">
             <?= htmlspecialchars($pesanStatus) ?>
@@ -86,8 +105,6 @@ require __DIR__ . "/partials/header.php";
                     <th scope="col">Kategori</th>
                     <th scope="col">Tahun</th>
                     <th scope="col">Stok</th>
-
-                    <!-- TAMBAHAN MODUL 8 -->
                     <th scope="col">Aksi</th>
                 </tr>
             </thead>
@@ -114,41 +131,35 @@ require __DIR__ . "/partials/header.php";
                             <?= labelStok((int) $b["stok"]) ?>
                         </td>
 
-                        <!-- TAMBAHAN MODUL 8: Tombol Ubah dan Hapus -->
-                        
+                        <td class="aksi">
+                            <?php if ($_SESSION["peran"] === "admin"): ?>
 
-<td class="aksi">
-    <?php if ($_SESSION["peran"] === "admin"): ?>
+                                <a href="ubah.php?id=<?= (int) $b["id"] ?>">Ubah</a>
 
-        <a href="ubah.php?id=<?= (int) $b["id"] ?>">Ubah</a>
+                                <form action="hapus.php" method="post" class="form-hapus">
+                                    <input
+                                        type="hidden"
+                                        name="id"
+                                        value="<?= (int) $b["id"] ?>"
+                                    >
 
-        <form action="hapus.php" method="post" class="form-hapus">
-            <input
-                type="hidden"
-                name="id"
-                value="<?= (int) $b["id"] ?>"
-            >
+                                    <input
+                                        type="hidden"
+                                        name="token"
+                                        value="<?= htmlspecialchars(tokenCsrf()) ?>"
+                                    >
 
-            <input
-                type="hidden"
-                name="token"
-                value="<?= htmlspecialchars(tokenCsrf()) ?>"
-            >
+                                    <button type="submit" class="tombol-bahaya">
+                                        Hapus
+                                    </button>
+                                </form>
 
-            <button type="submit" class="tombol-bahaya">
-                Hapus
-            </button>
-        </form>
+                            <?php else: ?>
 
-    <?php else: ?>
+                                <span class="ringkas">—</span>
 
-        <span class="ringkas">—</span>
-
-    <?php endif; ?>
-</td>
-
-
-
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

@@ -982,3 +982,143 @@ ul.pesan-error {
 .form-hapus button.tombol-bahaya:hover {
     background-color: #b91c1c;
 }
+
+/* =====================================
+   MODUL 9: MODE TERANG DAN MODE GELAP
+   ===================================== */
+
+/* Pengaturan pilihan tema di navbar */
+.form-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 12px;
+}
+
+.form-tema select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+}
+
+.form-tema button {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+/* Warna dasar mode gelap */
+body.tema-gelap {
+    color: #e2e8f0;
+    background-color: #0f172a;
+}
+
+/* Navbar mode gelap */
+body.tema-gelap .navbar {
+    background-color: #1e293b;
+    border-bottom-color: #334155;
+}
+
+body.tema-gelap .brand {
+    color: #a5b4fc;
+}
+
+body.tema-gelap .menu a {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .menu a:hover {
+    color: #a5b4fc;
+    border-bottom-color: #a5b4fc;
+}
+
+/* Konten dan sidebar mode gelap */
+body.tema-gelap .konten,
+body.tema-gelap .sidebar {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+/* Teks ringkasan */
+body.tema-gelap .ringkas {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .ringkasan li {
+    color: #cbd5e1;
+}
+
+body.tema-gelap .ringkasan li strong {
+    color: #f8fafc;
+}
+
+/* Tabel mode gelap */
+body.tema-gelap .tabel-data th,
+body.tema-gelap .tabel-data td {
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.tema-gelap .tabel-data thead th,
+body.tema-gelap .tabel-data tfoot td {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.tema-gelap .tabel-data tbody tr:hover {
+    background-color: #334155;
+}
+
+body.tema-gelap .tabel-data caption {
+    color: #cbd5e1;
+}
+
+/* Link kategori mode gelap */
+body.tema-gelap .sidebar li a {
+    color: #e2e8f0;
+}
+
+body.tema-gelap .sidebar li a:hover,
+body.tema-gelap .sidebar li a.aktif {
+    background-color: #334155;
+    color: #a5b4fc;
+}
+
+/* Form dan kolom input mode gelap */
+body.tema-gelap input,
+body.tema-gelap select,
+body.tema-gelap textarea,
+body.tema-gelap .form-tema select {
+    background-color: #334155;
+    color: #f8fafc;
+    border-color: #64748b;
+}
+
+body.tema-gelap input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Kartu login mode gelap */
+body.tema-gelap .kartu-masuk {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.tema-gelap .form-vertikal label,
+body.tema-gelap .form-cari label {
+    color: #cbd5e1;
+}
+
+/* Footer mode gelap */
+body.tema-gelap .kaki {
+    color: #cbd5e1;
+}
+
+/* Link tabel mode gelap */
+body.tema-gelap .tabel-data td a {
+    color: #a5b4fc;
+}
